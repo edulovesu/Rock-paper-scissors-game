@@ -4,13 +4,19 @@ const getComputerChoice = function() {
     const randomIndex = Math.floor(Math.random()*3);
     return choices[randomIndex];
 }
-console.log(getComputerChoice());
 
 const getHumanChoice = function(){
-    const userInput = prompt("Please enter rock, paper, or scissors.");
-    return userInput.toLowerCase();
+    let userInput;
+    do {
+        userInput = prompt("Please enter rock, paper, or scissors.");
+        if (userInput === null) return null; // Cancel button
+        userInput = userInput.toLowerCase();
+        if (!["rock", "paper", "scissors"].includes(userInput)) {
+            alert("Invalid choice! Please enter rock, paper, or scissors.");
+        }
+    } while (!["rock", "paper", "scissors"].includes(userInput));
+    return userInput;
 }
-console.log(getHumanChoice());
 
 let humanScore = 0;
 let computerScore = 0;
@@ -53,9 +59,25 @@ const playRound = function(humanChoice, computerChoice) {
 }
 
 const playGame = function() {
-    for (let i = 0;i<5;i++){
+    for (let i = 0; i < 5; i++){
         const humanSelect = getHumanChoice();
+        if (humanSelect === null) {
+            alert("Game cancelled!");
+            return;
+        }
         const computerSelect = getComputerChoice();
         console.log(playRound(humanSelect, computerSelect));
     }
+    console.log(`\n=== FINAL SCORES ===`);
+    console.log(`Human: ${humanScore}`);
+    console.log(`Computer: ${computerScore}`);
+    if (humanScore > computerScore) {
+        alert(`You win the game! Final Score - You: ${humanScore}, Computer: ${computerScore}`);
+    } else if (computerScore > humanScore) {
+        alert(`Computer wins! Final Score - You: ${humanScore}, Computer: ${computerScore}`);
+    } else {
+        alert(`It's a tie! Final Score - You: ${humanScore}, Computer: ${computerScore}`);
+    }
 }
+
+playGame();
