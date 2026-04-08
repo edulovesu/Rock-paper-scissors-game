@@ -5,21 +5,10 @@ const getComputerChoice = function() {
     return choices[randomIndex];
 }
 
-const getHumanChoice = function(){
-    let userInput;
-    do {
-        userInput = prompt("Please enter rock, paper, or scissors.");
-        if (userInput === null) return null; // Cancel button
-        userInput = userInput.toLowerCase();
-        if (!["rock", "paper", "scissors"].includes(userInput)) {
-            alert("Invalid choice! Please enter rock, paper, or scissors.");
-        }
-    } while (!["rock", "paper", "scissors"].includes(userInput));
-    return userInput;
-}
-
 let humanScore = 0;
 let computerScore = 0;
+let roundsplayed = 0;
+const maxRounds = 5;
 
 const playRound = function(humanChoice, computerChoice) {
     if (humanChoice === computerChoice) {
@@ -58,16 +47,19 @@ const playRound = function(humanChoice, computerChoice) {
    
 }
 
-const playGame = function() {
-    for (let i = 0; i < 5; i++){
-        const humanSelect = getHumanChoice();
-        if (humanSelect === null) {
-            alert("Game cancelled!");
-            return;
-        }
-        const computerSelect = getComputerChoice();
-        console.log(playRound(humanSelect, computerSelect));
+
+const handleChoice = function(choice) {
+    const computerChoice = getComputerChoice();
+    const result = playRound(choice, computerChoice);
+    alert(result);
+    roundsplayed++;
+    if (roundsplayed === maxRounds) {
+        playGame();
     }
+}
+
+const playGame = function() {
+    
     console.log(`\n=== FINAL SCORES ===`);
     console.log(`Human: ${humanScore}`);
     console.log(`Computer: ${computerScore}`);
@@ -80,4 +72,22 @@ const playGame = function() {
     }
 }
 
-playGame();
+
+
+
+const rock = document.createElement("button")
+rock.setAttribute("style", "color: blue; background-color: white;")
+rock.addEventListener("click", () => {handleChoice("rock");})
+rock.textContent = "Rock";
+document.body.appendChild(rock);
+const scissors = document.createElement("button")
+scissors.setAttribute("style", "color: red; background-color: white;")
+scissors.addEventListener("click", () => {handleChoice("scissors");})
+scissors.textContent = "Scissors";
+document.body.appendChild(scissors);
+const paper = document.createElement("button")
+paper.setAttribute("style", "color: green; background-color: white;")
+paper.addEventListener("click", () => {handleChoice("paper");})
+paper.textContent = "Paper";
+document.body.appendChild(paper);
+
